@@ -11,30 +11,33 @@ struct triangle
 
 typedef struct triangle triangle;
 void sort_by_area(triangle* tr, int n) {
-    long long area2[n];
+    long double *area2 = malloc(n * sizeof(long double));
+    if (!area2) exit(1);
 
     for (int i = 0; i < n; i++) {
-        long long a = tr[i].a, b = tr[i].b, c = tr[i].c;
-        long long s = (a + b + c) / 2;
-        area2[i] = s * (s - a) * (s - b) * (s - c);
+        long double a = tr[i].a;
+        long double b = tr[i].b;
+        long double c = tr[i].c;
+        long double s = (a + b + c) / 2.0L;              // use fractional half
+        area2[i] = s * (s - a) * (s - b) * (s - c);     // this is (area)^2
     }
 
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
             if (area2[j] > area2[j + 1]) {
-
-                triangle temp = tr[j];
+                triangle tmp = tr[j];
                 tr[j] = tr[j + 1];
-                tr[j + 1] = temp;
+                tr[j + 1] = tmp;
 
-                long long temp2 = area2[j];
+                long double tmp2 = area2[j];
                 area2[j] = area2[j + 1];
-                area2[j + 1] = temp2;
+                area2[j + 1] = tmp2;
             }
         }
     }
-}
 
+    free(area2);
+}
 int main()
 {
 	int n;
